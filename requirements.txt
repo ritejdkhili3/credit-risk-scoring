@@ -1,0 +1,13 @@
+pandas>=2.2
+numpy
+scikit-learn>=1.4
+lightgbm>=4.3
+shap>=0.45
+fairlearn>=0.10
+xlrd
+requests
+joblib
+fastapi
+uvicorn
+httpx
+pytest

@@ -1,0 +1,96 @@
+{
+  "donnees": {
+    "clients": 30000,
+    "taux_defaut": 0.2212,
+    "entrainement": 21000,
+    "validation": 4500,
+    "test": 4500
+  },
+  "test": {
+    "régression logistique": {
+      "AUC": 0.7433,
+      "Gini": 0.4867,
+      "KS": 0.3919,
+      "Brier": 0.1445,
+      "LogLoss": 0.4561
+    },
+    "LightGBM brut": {
+      "AUC": 0.782,
+      "Gini": 0.5641,
+      "KS": 0.4285,
+      "Brier": 0.1345,
+      "LogLoss": 0.4284
+    },
+    "LightGBM calibré": {
+      "AUC": 0.7806,
+      "Gini": 0.5612,
+      "KS": 0.426,
+      "Brier": 0.1349,
+      "LogLoss": 0.4308
+    }
+  },
+  "arbres": 204,
+  "seuil_risque_max": 0.34,
+  "taux_acceptation_test": 0.759,
+  "taux_defaut_parmi_acceptes": 0.1247,
+  "profit_test": {
+    "modèle (seuil optimisé)": 21478086,
+    "modèle (seuil 0,5)": 17694963,
+    "tout accepter": 4679193
+  },
+  "hypotheses_profit": {
+    "marge_annuelle_bon_client": 0.15,
+    "perte_si_defaut": 0.5,
+    "tirage_futur_du_plafond": 0.2
+  },
+  "equite": {
+    "sexe": {
+      "par_groupe": {
+        "femme": {
+          "taux_acceptation": 0.774,
+          "taux_bons_clients_acceptes": 0.865
+        },
+        "homme": {
+          "taux_acceptation": 0.736,
+          "taux_bons_clients_acceptes": 0.833
+        }
+      },
+      "ratio_acceptation_min_max": 0.951
+    },
+    "tranche_age": {
+      "par_groupe": {
+        "30-45": {
+          "taux_acceptation": 0.78,
+          "taux_bons_clients_acceptes": 0.865
+        },
+        "<30": {
+          "taux_acceptation": 0.727,
+          "taux_bons_clients_acceptes": 0.83
+        },
+        ">45": {
+          "taux_acceptation": 0.751,
+          "taux_bons_clients_acceptes": 0.857
+        }
+      },
+      "ratio_acceptation_min_max": 0.932
+    }
+  },
+  "importance_shap": {
+    "retard_moyen_3m": 0.2829,
+    "retard_max_6m": 0.2566,
+    "paiement_moyen_log": 0.16,
+    "retard_dernier_mois": 0.1594,
+    "plafond": 0.119,
+    "nb_mois_sans_paiement": 0.0921,
+    "utilisation_m1": 0.0883,
+    "nb_mois_en_retard": 0.086,
+    "tendance_facture": 0.0776,
+    "utilisation_max_6m": 0.0503
+  },
+  "exemple_scores": {
+    "risque 2%": 599,
+    "risque 10%": 551,
+    "risque 22%": 524,
+    "risque 50%": 487
+  }
+}
